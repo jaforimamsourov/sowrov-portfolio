@@ -230,3 +230,80 @@ document.addEventListener("DOMContentLoaded", function () {
     animateLogo();
 
 });
+
+
+/* =================================
+   PROJECT IMAGE SLIDERS
+================================= */
+
+document.querySelectorAll(".project-gallery").forEach(gallery => {
+
+    const slider = gallery.querySelector(".project-slider");
+    const images = slider.querySelectorAll("img");
+
+    const prevBtn = gallery.querySelector(".prev-btn");
+    const nextBtn = gallery.querySelector(".next-btn");
+    const dotsContainer = gallery.querySelector(".slider-dots");
+
+    let currentIndex = 0;
+
+    // Create indicator dots
+    images.forEach((image, index) => {
+
+        const dot = document.createElement("button");
+
+        dot.classList.add("slider-dot");
+
+        dot.setAttribute("aria-label", `Show image ${index + 1}`);
+
+        if (index === 0) {
+            dot.classList.add("active");
+        }
+
+        dot.addEventListener("click", () => {
+            currentIndex = index;
+            updateSlider();
+        });
+
+        dotsContainer.appendChild(dot);
+
+    });
+
+    const dots = dotsContainer.querySelectorAll(".slider-dot");
+
+    // Update slider position
+    function updateSlider() {
+
+        slider.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+        dots.forEach((dot, index) => {
+
+            dot.classList.toggle(
+                "active",
+                index === currentIndex
+            );
+
+        });
+
+    }
+
+    // Next image
+    nextBtn.addEventListener("click", () => {
+
+        currentIndex = (currentIndex + 1) % images.length;
+
+        updateSlider();
+
+    });
+
+    // Previous image
+    prevBtn.addEventListener("click", () => {
+
+        currentIndex =
+            (currentIndex - 1 + images.length) % images.length;
+
+        updateSlider();
+
+    });
+
+});
